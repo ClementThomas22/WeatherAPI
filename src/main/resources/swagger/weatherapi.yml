@@ -1,0 +1,255 @@
+openapi: 3.0.0
+x-stoplight:
+  id: vxa48vpn1jbwl
+info:
+  title: weather-api
+  version: '1.0'
+servers:
+  - url: 'http://localhost:3000'
+paths:
+  /city:
+    post:
+      summary: Your POST endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/City'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      operationId: post-city
+      x-stoplight:
+        id: 1b8rcrjdkilw1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/City'
+  '/weather/${city-id}':
+    parameters:
+      - schema:
+          type: string
+        name: city-id
+        in: path
+        required: true
+    get:
+      summary: Your GET endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Weather'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      operationId: get-weather-$-city-id
+      x-stoplight:
+        id: r95780ms3zyx5
+      parameters: []
+  '/city/{city-id}':
+    parameters:
+      - schema:
+          type: string
+        name: city-id
+        in: path
+        required: true
+      - schema:
+          type: string
+        name: city-id
+        in: path
+        required: true
+      - schema:
+          type: string
+        name: city-id
+        in: path
+        required: true
+      - schema:
+          type: string
+        name: city-id
+        in: path
+        required: true
+    delete:
+      summary: Your DELETE endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/City'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      operationId: delete-city-city-id
+      x-stoplight:
+        id: qqd65ycxwxxnx
+    put:
+      summary: Your PUT endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/City'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      operationId: put-city-city-id
+      x-stoplight:
+        id: vao3nfuw6rmzj
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/City'
+    get:
+      summary: Your GET endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/City'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not Found
+      operationId: get-city-city-id
+      x-stoplight:
+        id: a5kyxil80ydlq
+components:
+  schemas:
+    City:
+      title: City
+      x-stoplight:
+        id: v7vwsgx5uyxju
+      type: object
+      properties:
+        id:
+          type: string
+          x-stoplight:
+            id: 0h01jbpjfk4g6
+        name:
+          type: string
+          x-stoplight:
+            id: 1hqel080sy18s
+        country:
+          type: string
+          x-stoplight:
+            id: yzh52e2tsu1fq
+        department:
+          type: integer
+          x-stoplight:
+            id: k4zef2jghfr0g
+        region:
+          type: string
+          x-stoplight:
+            id: x9w0aqgqjl03b
+        altitude:
+          type: string
+          x-stoplight:
+            id: rafavtekxfbat
+        position:
+          $ref: '#/components/schemas/Position'
+        zipCode:
+          type: string
+          x-stoplight:
+            id: 9huumj8wpn4u7
+    Weather:
+      title: Weather
+      x-stoplight:
+        id: vb41p2rz7ssux
+      type: object
+      properties:
+        temperature:
+          type: integer
+          x-stoplight:
+            id: pedtfi3ljagd5
+        humidity:
+          type: number
+          x-stoplight:
+            id: 60wax6teva1ho
+        unity:
+          $ref: '#/components/schemas/UnityEnum'
+        visibility:
+          $ref: '#/components/schemas/VisibilityEnum'
+        city:
+          $ref: '#/components/schemas/City'
+        date:
+          type: string
+          x-stoplight:
+            id: 1ba3u0pkwr0qd
+          format: date
+    Position:
+      title: Position
+      x-stoplight:
+        id: ru5m5ug1ywu1p
+      type: object
+      properties:
+        latitude:
+          type: integer
+          x-stoplight:
+            id: id55x99sgd29u
+        longitude:
+          type: integer
+          x-stoplight:
+            id: ynvp5kcusdzhy
+    UnityEnum:
+      title: UnityEnum
+      x-stoplight:
+        id: cfglid9f4egzm
+      enum:
+        - CELSIUS
+        - FAHRENHEIT
+    VisibilityEnum:
+      title: VisibilityEnum
+      x-stoplight:
+        id: oljs40wpj2keg
+      enum:
+        - ENSOLEILLE
+        - NUAGEUX
+        - PLUVIEUX
+        - ORAGEUX
+        - NEIGEUX
+    Error:
+      title: Error
+      x-stoplight:
+        id: 8wr1fkv2wlyqj
+      type: object
+      properties:
+        code:
+          type: integer
+          x-stoplight:
+            id: 8e75r4u8c3s9d
+        message:
+          type: string
+          x-stoplight:
+            id: rv7r9k86jmwuv
